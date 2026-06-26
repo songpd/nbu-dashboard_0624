@@ -1,0 +1,157 @@
+<!-- @dsCard group="Components" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>NBU Dashboard – Schedule Config Component</title>
+<style>
+  :root{--brand:#2563EB;--success:#16A34A;--danger:#DC2626;--warning:#D97706;--bg-base:#F8FAFC;--bg-surface:#FFFFFF;--bg-subtle:#F1F5F9;--border:#E2E8F0;--text:#0F172A;--text-2:#475569;--text-3:#94A3B8;--radius:10px;--shadow:0 1px 4px rgba(0,0,0,0.08);}
+  [data-theme="dark"]{--bg-base:#0F172A;--bg-surface:#1E293B;--bg-subtle:#334155;--border:#334155;--text:#F1F5F9;--text-2:#94A3B8;--text-3:#475569;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,'Segoe UI',sans-serif;background:var(--bg-base);color:var(--text);padding:32px;font-size:14px;}
+  .controls{display:flex;gap:8px;margin-bottom:28px;}
+  .btn{padding:5px 14px;border-radius:20px;font-size:12px;font-weight:500;border:1.5px solid var(--border);background:var(--bg-subtle);color:var(--text-2);cursor:pointer;}
+  .btn.active{background:var(--brand);color:#fff;border-color:var(--brand);}
+  .card{background:var(--bg-surface);border-radius:16px;padding:28px;box-shadow:var(--shadow);border:1px solid var(--border);max-width:680px;}
+  .card-title{font-size:16px;font-weight:700;margin-bottom:4px;}
+  .card-sub{font-size:12px;color:var(--text-3);margin-bottom:24px;}
+  .schedule-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px;}
+  .schedule-row{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--bg-subtle);border-radius:var(--radius);border:1.5px solid var(--border);}
+  .schedule-row.active-row{border-color:#BFDBFE;background:#EFF6FF;}
+  [data-theme="dark"] .schedule-row.active-row{border-color:#1D4ED8;background:#1E3A5F;}
+  .schedule-dot{width:8px;height:8px;border-radius:50%;background:var(--success);flex-shrink:0;}
+  .schedule-dot.off{background:var(--text-3);}
+  .schedule-label{font-size:13px;font-weight:600;flex:1;}
+  .schedule-time{font-family:monospace;font-size:13px;color:var(--brand);font-weight:700;}
+  .schedule-cron{font-size:11px;color:var(--text-3);font-family:monospace;}
+  .toggle-switch{width:36px;height:20px;background:var(--success);border-radius:10px;position:relative;cursor:pointer;flex-shrink:0;transition:background 0.2s;}
+  .toggle-switch.off{background:var(--border);}
+  .toggle-thumb{width:16px;height:16px;background:#fff;border-radius:50%;position:absolute;top:2px;right:2px;transition:transform 0.2s;box-shadow:0 1px 3px rgba(0,0,0,0.2);}
+  .toggle-switch.off .toggle-thumb{transform:translateX(-16px);}
+  .icon-btn{width:30px;height:30px;border-radius:6px;border:1.5px solid var(--border);background:var(--bg-surface);color:var(--text-2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;}
+  .icon-btn:hover{background:var(--bg-subtle);}
+  .add-btn{display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:var(--radius);border:1.5px dashed var(--border);color:var(--text-3);cursor:pointer;font-size:13px;transition:all 0.15s;background:transparent;width:100%;}
+  .add-btn:hover{border-color:var(--brand);color:var(--brand);background:#EFF6FF;}
+  .divider{height:1px;background:var(--border);margin:20px 0;}
+  .status-section{display:flex;flex-direction:column;gap:10px;}
+  .status-row{display:flex;align-items:center;gap:10px;font-size:13px;}
+  .status-label{color:var(--text-3);width:100px;font-size:12px;}
+  .status-value{font-weight:500;}
+  .badge{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:600;}
+  .badge-ok{background:#DCFCE7;color:var(--success);}
+  .badge-next{background:#DBEAFE;color:var(--brand);}
+  .manual-btn{width:100%;margin-top:16px;padding:10px;background:var(--brand);color:#fff;border:none;border-radius:var(--radius);font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;}
+  .manual-btn:hover{background:var(--brand);opacity:0.9;}
+  .collection-log{margin-top:16px;}
+  .log-title{font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:8px;}
+  .log-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px;}
+  .log-row:last-child{border-bottom:none;}
+  .log-time{font-family:monospace;color:var(--text-3);width:130px;flex-shrink:0;}
+  .log-cnt{color:var(--brand);font-weight:600;}
+</style>
+</head>
+<body>
+<div class="controls">
+  <button class="btn active" onclick="setTheme('light')">☀ Light</button>
+  <button class="btn" onclick="setTheme('dark')">☾ Dark</button>
+  <button class="btn active" onclick="setLang('ko')" style="margin-left:12px">KO</button>
+  <button class="btn" onclick="setLang('en')">EN</button>
+</div>
+
+<div class="card">
+  <div class="card-title ko">수집 스케줄 관리</div>
+  <div class="card-title en" style="display:none">Collection Schedule</div>
+  <div class="card-sub ko">NBU API 데이터 수집 시간을 설정합니다. 변경 즉시 적용됩니다.</div>
+  <div class="card-sub en" style="display:none">Configure NBU API data collection times. Changes apply immediately.</div>
+
+  <div class="schedule-list">
+    <div class="schedule-row active-row">
+      <div class="schedule-dot"></div>
+      <div style="flex:1">
+        <div class="schedule-label ko">오전 수집</div>
+        <div class="schedule-label en" style="display:none">Morning Collection</div>
+        <div class="schedule-cron">cron: 0 7 * * *</div>
+      </div>
+      <div class="schedule-time">07:00</div>
+      <div class="toggle-switch" onclick="this.classList.toggle('off')"><div class="toggle-thumb"></div></div>
+      <button class="icon-btn">✏️</button>
+      <button class="icon-btn" style="color:var(--danger)">🗑</button>
+    </div>
+    <div class="schedule-row active-row">
+      <div class="schedule-dot"></div>
+      <div style="flex:1">
+        <div class="schedule-label ko">오후 수집</div>
+        <div class="schedule-label en" style="display:none">Evening Collection</div>
+        <div class="schedule-cron">cron: 0 19 * * *</div>
+      </div>
+      <div class="schedule-time">19:00</div>
+      <div class="toggle-switch" onclick="this.classList.toggle('off')"><div class="toggle-thumb"></div></div>
+      <button class="icon-btn">✏️</button>
+      <button class="icon-btn" style="color:var(--danger)">🗑</button>
+    </div>
+  </div>
+
+  <button class="add-btn">
+    <span>＋</span>
+    <span class="ko">스케줄 추가</span>
+    <span class="en" style="display:none">Add Schedule</span>
+  </button>
+
+  <div class="divider"></div>
+
+  <div class="status-section">
+    <div class="status-row">
+      <span class="status-label ko">마지막 수집</span>
+      <span class="status-label en" style="display:none">Last Run</span>
+      <span class="status-value">2026-06-26 19:00</span>
+      <span class="badge badge-ok ko">✓ 성공 (1,094건)</span>
+      <span class="badge badge-ok en" style="display:none">✓ Success (1,094)</span>
+    </div>
+    <div class="status-row">
+      <span class="status-label ko">다음 수집</span>
+      <span class="status-label en" style="display:none">Next Run</span>
+      <span class="status-value">2026-06-27 07:00</span>
+      <span class="badge badge-next ko">⏰ 예정</span>
+      <span class="badge badge-next en" style="display:none">⏰ Scheduled</span>
+    </div>
+  </div>
+
+  <button class="manual-btn">
+    <span>▶</span>
+    <span class="ko">지금 수동 수집 실행</span>
+    <span class="en" style="display:none">Run Manual Collection Now</span>
+  </button>
+
+  <div class="collection-log">
+    <div class="log-title ko">최근 수집 이력</div>
+    <div class="log-title en" style="display:none">Recent Collection Log</div>
+    <div class="log-row">
+      <span class="log-time">2026-06-26 19:00</span>
+      <span class="badge badge-ok">✓</span>
+      <span class="log-cnt">1,094건</span>
+      <span style="color:var(--text-3);font-size:11px">JOBS + FETB + FAIL</span>
+    </div>
+    <div class="log-row">
+      <span class="log-time">2026-06-26 07:00</span>
+      <span class="badge badge-ok">✓</span>
+      <span class="log-cnt">1,087건</span>
+      <span style="color:var(--text-3);font-size:11px">JOBS + FETB + FAIL</span>
+    </div>
+    <div class="log-row">
+      <span class="log-time">2026-06-25 19:00</span>
+      <span class="badge badge-ok">✓</span>
+      <span class="log-cnt">1,091건</span>
+      <span style="color:var(--text-3);font-size:11px">JOBS + FETB + FAIL</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  function setTheme(t){document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'');}
+  function setLang(l){
+    document.querySelectorAll('.ko').forEach(e=>e.style.display=l==='ko'?'':'none');
+    document.querySelectorAll('.en').forEach(e=>e.style.display=l==='en'?'':'none');
+  }
+</script>
+</body>
+</html>

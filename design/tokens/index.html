@@ -1,0 +1,181 @@
+<!-- @dsCard group="Tokens" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NBU Dashboard – Design Tokens</title>
+<style>
+  :root {
+    --brand-primary: #2563EB;
+    --brand-primary-hover: #1D4ED8;
+    --brand-success: #16A34A;
+    --brand-warning: #D97706;
+    --brand-danger: #DC2626;
+    --brand-info: #0891B2;
+
+    /* Light mode */
+    --bg-base: #F8FAFC;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F1F5F9;
+    --border: #E2E8F0;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #94A3B8;
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.10);
+  }
+
+  [data-theme="dark"] {
+    --bg-base: #0F172A;
+    --bg-surface: #1E293B;
+    --bg-subtle: #334155;
+    --border: #334155;
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --text-muted: #475569;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    background: var(--bg-base);
+    color: var(--text-primary);
+    padding: 32px;
+    min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+  }
+  h1 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+  h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); margin: 28px 0 12px; }
+  .toggle-row { display: flex; gap: 10px; margin-bottom: 32px; }
+  .toggle-btn {
+    padding: 6px 14px; border-radius: 20px; font-size: 13px; cursor: pointer;
+    border: 1.5px solid var(--border); background: var(--bg-surface); color: var(--text-primary);
+  }
+  .toggle-btn.active { background: var(--brand-primary); color: #fff; border-color: var(--brand-primary); }
+
+  /* Color palette */
+  .swatch-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+  .swatch { width: 120px; }
+  .swatch-color { height: 56px; border-radius: var(--radius-sm); margin-bottom: 6px; }
+  .swatch-name { font-size: 12px; font-weight: 600; color: var(--text-primary); }
+  .swatch-hex { font-size: 11px; color: var(--text-muted); font-family: monospace; }
+
+  /* Surface tokens */
+  .surface-grid { display: flex; gap: 12px; flex-wrap: wrap; }
+  .surface-box {
+    padding: 20px; border-radius: var(--radius-md); border: 1.5px solid var(--border);
+    min-width: 160px; background: var(--bg-surface);
+  }
+  .surface-box.subtle { background: var(--bg-subtle); }
+  .surface-box.base { background: var(--bg-base); }
+  .surface-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+  .surface-token { font-size: 11px; color: var(--text-muted); font-family: monospace; margin-top: 4px; }
+
+  /* Typography */
+  .type-row { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .type-row:last-child { border-bottom: none; }
+  .type-label { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; font-family: monospace; }
+  .t-h1 { font-size: 28px; font-weight: 700; }
+  .t-h2 { font-size: 20px; font-weight: 600; }
+  .t-h3 { font-size: 16px; font-weight: 600; }
+  .t-body { font-size: 14px; }
+  .t-small { font-size: 12px; color: var(--text-secondary); }
+  .t-caption { font-size: 11px; color: var(--text-muted); }
+
+  /* Spacing */
+  .spacing-grid { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; }
+  .spacing-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .spacing-block { background: var(--brand-primary); opacity: 0.7; width: 100%; border-radius: 3px; }
+  .spacing-label { font-size: 11px; color: var(--text-muted); font-family: monospace; }
+
+  /* Radius */
+  .radius-grid { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .radius-box {
+    width: 80px; height: 80px; background: var(--bg-subtle);
+    border: 2px solid var(--border); display: flex; align-items: center;
+    justify-content: center; font-size: 11px; color: var(--text-muted); font-family: monospace;
+  }
+  .card { background: var(--bg-surface); border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<h1>NBU Dashboard — Design Tokens</h1>
+
+<div class="toggle-row">
+  <button class="toggle-btn active" onclick="setTheme('light')">☀ Light</button>
+  <button class="toggle-btn" onclick="setTheme('dark')">☾ Dark</button>
+  <button class="toggle-btn active" onclick="setLang('ko')" style="margin-left:12px">한국어</button>
+  <button class="toggle-btn" onclick="setLang('en')">English</button>
+</div>
+
+<div class="card">
+  <h2>Brand Colors</h2>
+  <div class="swatch-grid">
+    <div class="swatch"><div class="swatch-color" style="background:#2563EB"></div><div class="swatch-name">Primary</div><div class="swatch-hex">#2563EB</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#16A34A"></div><div class="swatch-name">Success</div><div class="swatch-hex">#16A34A</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#DC2626"></div><div class="swatch-name">Danger</div><div class="swatch-hex">#DC2626</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#D97706"></div><div class="swatch-name">Warning</div><div class="swatch-hex">#D97706</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#0891B2"></div><div class="swatch-name">Info</div><div class="swatch-hex">#0891B2</div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#7C3AED"></div><div class="swatch-name">Purple</div><div class="swatch-hex">#7C3AED</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Surface Tokens (테마 전환 반응)</h2>
+  <div class="surface-grid">
+    <div class="surface-box base"><div class="surface-label">bg-base</div><div class="surface-token">--bg-base</div></div>
+    <div class="surface-box"><div class="surface-label">bg-surface</div><div class="surface-token">--bg-surface</div></div>
+    <div class="surface-box subtle"><div class="surface-label">bg-subtle</div><div class="surface-token">--bg-subtle</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Typography Scale</h2>
+  <div class="type-row"><div class="type-label">t-h1 · 28px / 700</div><div class="t-h1">백업 대시보드 / NBU Dashboard</div></div>
+  <div class="type-row"><div class="type-label">t-h2 · 20px / 600</div><div class="t-h2">잡 현황 / Job Status</div></div>
+  <div class="type-row"><div class="type-label">t-h3 · 16px / 600</div><div class="t-h3">클라이언트 목록 / Client List</div></div>
+  <div class="type-row"><div class="type-label">t-body · 14px / 400</div><div class="t-body">총 1,094개 잡 중 36개 실패 (성공률 96.7%) · 1,094 jobs, 36 failed (96.7% success)</div></div>
+  <div class="type-row"><div class="type-label">t-small · 12px</div><div class="t-small">마지막 수집: 2026-06-26 19:00 · Last collected: 2026-06-26 19:00</div></div>
+  <div class="type-row"><div class="type-label">t-caption · 11px</div><div class="t-caption">onsitenbua5 · error code 58 · can't connect to client</div></div>
+</div>
+
+<div class="card">
+  <h2>Border Radius</h2>
+  <div class="radius-grid">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+      <div class="radius-box" style="border-radius:6px">sm · 6px</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+      <div class="radius-box" style="border-radius:10px">md · 10px</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+      <div class="radius-box" style="border-radius:16px">lg · 16px</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+      <div class="radius-box" style="border-radius:9999px">full</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function setTheme(t) {
+    document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : '');
+    document.querySelectorAll('.toggle-btn').forEach(b => {
+      if (b.textContent.includes('Light') || b.textContent.includes('Dark'))
+        b.classList.toggle('active', (t === 'light' && b.textContent.includes('Light')) || (t === 'dark' && b.textContent.includes('Dark')));
+    });
+  }
+  function setLang(l) {
+    document.querySelectorAll('.toggle-btn').forEach(b => {
+      if (b.textContent === '한국어' || b.textContent === 'English')
+        b.classList.toggle('active', (l === 'ko' && b.textContent === '한국어') || (l === 'en' && b.textContent === 'English'));
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!-- @dsCard group="Pages" -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>NBU Dashboard – Admin Overview</title>
+<style>
+  :root {
+    --brand: #2563EB; --success: #16A34A; --danger: #DC2626; --warning: #D97706; --info: #0891B2;
+    --bg-base: #F8FAFC; --bg-surface: #FFFFFF; --bg-subtle: #F1F5F9;
+    --border: #E2E8F0; --text: #0F172A; --text-2: #475569; --text-3: #94A3B8;
+    --radius: 10px; --shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  [data-theme="dark"] {
+    --bg-base: #0F172A; --bg-surface: #1E293B; --bg-subtle: #334155;
+    --border: #334155; --text: #F1F5F9; --text-2: #94A3B8; --text-3: #475569;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system,'Segoe UI',sans-serif; background: var(--bg-base); color: var(--text); font-size: 14px; }
+
+  /* NAV */
+  .nav {
+    height: 56px; background: var(--bg-surface); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; padding: 0 24px; gap: 16px; position: sticky; top: 0; z-index: 10;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .nav-logo { font-size: 16px; font-weight: 700; color: var(--brand); letter-spacing: -.3px; }
+  .nav-spacer { flex: 1; }
+  .nav-collect { font-size: 12px; color: var(--text-3); }
+  .nav-collect span { color: var(--success); font-weight: 600; }
+  .nav-controls { display: flex; gap: 8px; align-items: center; }
+  .nav-btn {
+    padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 500;
+    border: 1.5px solid var(--border); background: var(--bg-subtle); color: var(--text-2); cursor: pointer;
+  }
+  .nav-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .nav-role { font-size: 12px; font-weight: 600; color: var(--text-2); background: var(--bg-subtle); padding: 4px 12px; border-radius: 20px; border: 1.5px solid var(--border); }
+
+  /* SIDEBAR */
+  .layout { display: flex; min-height: calc(100vh - 56px); }
+  .sidebar { width: 200px; background: var(--bg-surface); border-right: 1px solid var(--border); padding: 16px 0; flex-shrink: 0; }
+  .menu-item {
+    display: flex; align-items: center; gap: 10px; padding: 9px 20px;
+    font-size: 13px; font-weight: 500; color: var(--text-2); cursor: pointer; border-radius: 0;
+    transition: background 0.15s;
+  }
+  .menu-item:hover { background: var(--bg-subtle); }
+  .menu-item.active { background: #EFF6FF; color: var(--brand); font-weight: 600; border-right: 3px solid var(--brand); }
+  .menu-icon { font-size: 15px; width: 20px; text-align: center; }
+  .menu-section { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-3); padding: 16px 20px 6px; }
+
+  /* MAIN */
+  .main { flex: 1; padding: 24px; overflow-y: auto; }
+  .page-title { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+  .page-sub { font-size: 13px; color: var(--text-3); margin-bottom: 24px; }
+
+  /* KPI CARDS */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+  .kpi-card { background: var(--bg-surface); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+  .kpi-label { font-size: 12px; color: var(--text-3); font-weight: 500; margin-bottom: 8px; }
+  .kpi-value { font-size: 28px; font-weight: 700; line-height: 1; }
+  .kpi-sub { font-size: 12px; color: var(--text-2); margin-top: 6px; }
+  .kpi-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; margin-top: 6px; }
+  .badge-success { background: #DCFCE7; color: var(--success); }
+  .badge-danger { background: #FEE2E2; color: var(--danger); }
+  .badge-warning { background: #FEF3C7; color: var(--warning); }
+
+  /* CHARTS ROW */
+  .charts-row { display: grid; grid-template-columns: 1fr 1fr 340px; gap: 16px; margin-bottom: 24px; }
+  .chart-card { background: var(--bg-surface); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+  .chart-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 16px; }
+  .chart-placeholder { background: var(--bg-subtle); border-radius: 6px; display: flex; align-items: center; justify-content: center; color: var(--text-3); font-size: 12px; }
+
+  /* Bar chart mock */
+  .bar-chart { display: flex; align-items: flex-end; gap: 6px; height: 120px; padding: 0 4px; }
+  .bar-group { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
+  .bar { width: 100%; border-radius: 4px 4px 0 0; transition: opacity 0.2s; }
+  .bar:hover { opacity: 0.8; }
+  .bar-label { font-size: 10px; color: var(--text-3); white-space: nowrap; }
+
+  /* Donut mock */
+  .donut-wrap { display: flex; align-items: center; gap: 20px; }
+  .donut-svg { flex-shrink: 0; }
+  .donut-legend { display: flex; flex-direction: column; gap: 8px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  /* Server bars */
+  .server-bars { display: flex; flex-direction: column; gap: 10px; }
+  .server-row { display: flex; flex-direction: column; gap: 4px; }
+  .server-name { font-size: 12px; color: var(--text-2); font-weight: 500; }
+  .server-bar-wrap { display: flex; align-items: center; gap: 8px; }
+  .server-bar-bg { flex: 1; height: 8px; background: var(--bg-subtle); border-radius: 4px; overflow: hidden; }
+  .server-bar-fill { height: 100%; border-radius: 4px; background: var(--brand); }
+  .server-count { font-size: 12px; color: var(--text-3); width: 36px; text-align: right; }
+
+  /* TABLE */
+  .table-card { background: var(--bg-surface); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border); overflow: hidden; }
+  .table-header { display: flex; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--border); gap: 12px; }
+  .table-title { font-size: 14px; font-weight: 600; flex: 1; }
+  .filter-btn { padding: 5px 12px; font-size: 12px; border-radius: 6px; border: 1.5px solid var(--border); background: var(--bg-subtle); color: var(--text-2); cursor: pointer; }
+  .filter-btn.red { border-color: var(--danger); color: var(--danger); background: #FEF2F2; }
+  table { width: 100%; border-collapse: collapse; }
+  th { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--text-3); padding: 10px 16px; text-align: left; border-bottom: 1px solid var(--border); background: var(--bg-subtle); }
+  td { padding: 11px 16px; font-size: 13px; border-bottom: 1px solid var(--border); color: var(--text); }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--bg-subtle); }
+  .status-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+  .s-ok { background: #DCFCE7; color: #15803D; }
+  .s-fail { background: #FEE2E2; color: #B91C1C; }
+  .s-run { background: #DBEAFE; color: #1D4ED8; }
+  .mono { font-family: monospace; font-size: 12px; }
+  .err-code { display: inline-block; padding: 2px 6px; background: #FEF2F2; color: var(--danger); border-radius: 4px; font-size: 11px; font-family: monospace; font-weight: 600; }
+
+  .btn-primary { padding: 7px 16px; background: var(--brand); color: #fff; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .btn-ghost { padding: 7px 16px; background: transparent; color: var(--text-2); border: 1.5px solid var(--border); border-radius: 6px; font-size: 13px; cursor: pointer; }
+</style>
+</head>
+<body>
+<!-- NAV -->
+<nav class="nav">
+  <span class="nav-logo">⚡ NBU Dashboard</span>
+  <span class="nav-spacer"></span>
+  <span class="nav-collect">마지막 수집: <span>2026-06-26 19:00 ✓</span> &nbsp;|&nbsp; Last collected: <span>2026-06-26 19:00 ✓</span></span>
+  <div class="nav-controls">
+    <button class="nav-btn active" onclick="setTheme('light')">☀</button>
+    <button class="nav-btn" onclick="setTheme('dark')">☾</button>
+    <button class="nav-btn active" onclick="setLang('ko')">KO</button>
+    <button class="nav-btn" onclick="setLang('en')">EN</button>
+    <span class="nav-role">🔑 Admin</span>
+  </div>
+</nav>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="menu-section">메인 / Main</div>
+    <div class="menu-item active"><span class="menu-icon">🏠</span><span class="ko">개요</span><span class="en" style="display:none">Overview</span></div>
+    <div class="menu-item"><span class="menu-icon">📋</span><span class="ko">잡 현황</span><span class="en" style="display:none">Jobs</span></div>
+    <div class="menu-item"><span class="menu-icon">🖥</span><span class="ko">클라이언트</span><span class="en" style="display:none">Clients</span></div>
+    <div class="menu-item"><span class="menu-icon">📁</span><span class="ko">정책</span><span class="en" style="display:none">Policies</span></div>
+    <div class="menu-item"><span class="menu-icon">💾</span><span class="ko">스토리지</span><span class="en" style="display:none">Storage</span></div>
+    <div class="menu-item"><span class="menu-icon">🔔</span><span class="ko">알람</span><span class="en" style="display:none">Alerts</span></div>
+    <div class="menu-item"><span class="menu-icon">📈</span><span class="ko">추이</span><span class="en" style="display:none">Trends</span></div>
+    <div class="menu-section">관리 / Admin</div>
+    <div class="menu-item"><span class="menu-icon">⚙️</span><span class="ko">설정</span><span class="en" style="display:none">Settings</span></div>
+    <div class="menu-item"><span class="menu-icon">👥</span><span class="ko">사용자</span><span class="en" style="display:none">Users</span></div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="page-title ko">전체 백업 현황</div>
+    <div class="page-title en" style="display:none">Backup Overview</div>
+    <div class="page-sub">2026-06-26 · onsitenba, onsitenbua3, onsitenbua4, onsitenbua5</div>
+
+    <!-- KPI -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label ko">오늘 총 잡</div>
+        <div class="kpi-label en" style="display:none">Total Jobs</div>
+        <div class="kpi-value">1,094</div>
+        <div class="kpi-badge badge-success">▲ +23 전일比</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label ko">성공률</div>
+        <div class="kpi-label en" style="display:none">Success Rate</div>
+        <div class="kpi-value" style="color:var(--success)">96.7%</div>
+        <div class="kpi-badge badge-success">● 정상</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label ko">실패 잡</div>
+        <div class="kpi-label en" style="display:none">Failed Jobs</div>
+        <div class="kpi-value" style="color:var(--danger)">36</div>
+        <div class="kpi-badge badge-danger">↑ 주요: 에러 58</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label ko">클라이언트</div>
+        <div class="kpi-label en" style="display:none">Clients</div>
+        <div class="kpi-value">530</div>
+        <div class="kpi-sub" style="color:var(--text-3)">FETB 97.6 GB</div>
+      </div>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="charts-row">
+      <!-- 일별 성공률 -->
+      <div class="chart-card">
+        <div class="chart-title ko">최근 7일 잡 성공/실패</div>
+        <div class="chart-title en" style="display:none">7-Day Job Results</div>
+        <div class="bar-chart">
+          <div class="bar-group"><div class="bar" style="height:90px;background:var(--success)"></div><div class="bar" style="height:6px;background:var(--danger)"></div><div class="bar-label">6/20</div></div>
+          <div class="bar-group"><div class="bar" style="height:86px;background:var(--success)"></div><div class="bar" style="height:10px;background:var(--danger)"></div><div class="bar-label">6/21</div></div>
+          <div class="bar-group"><div class="bar" style="height:92px;background:var(--success)"></div><div class="bar" style="height:4px;background:var(--danger)"></div><div class="bar-label">6/22</div></div>
+          <div class="bar-group"><div class="bar" style="height:88px;background:var(--success)"></div><div class="bar" style="height:8px;background:var(--danger)"></div><div class="bar-label">6/23</div></div>
+          <div class="bar-group"><div class="bar" style="height:94px;background:var(--success)"></div><div class="bar" style="height:3px;background:var(--danger)"></div><div class="bar-label">6/24</div></div>
+          <div class="bar-group"><div class="bar" style="height:91px;background:var(--success)"></div><div class="bar" style="height:5px;background:var(--danger)"></div><div class="bar-label">6/25</div></div>
+          <div class="bar-group"><div class="bar" style="height:89px;background:var(--success)"></div><div class="bar" style="height:7px;background:var(--danger)"></div><div class="bar-label">6/26</div></div>
+        </div>
+        <div style="display:flex;gap:16px;margin-top:8px">
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-2)"><div style="width:10px;height:10px;border-radius:2px;background:var(--success)"></div><span class="ko">성공</span><span class="en" style="display:none">Success</span></div>
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-2)"><div style="width:10px;height:10px;border-radius:2px;background:var(--danger)"></div><span class="ko">실패</span><span class="en" style="display:none">Failed</span></div>
+        </div>
+      </div>
+
+      <!-- 스케줄 분포 -->
+      <div class="chart-card">
+        <div class="chart-title ko">스케줄 유형 분포</div>
+        <div class="chart-title en" style="display:none">Schedule Distribution</div>
+        <div class="donut-wrap">
+          <svg class="donut-svg" width="110" height="110" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" fill="none" stroke="#E2E8F0" stroke-width="4"/>
+            <circle cx="18" cy="18" r="14" fill="none" stroke="#2563EB" stroke-width="4" stroke-dasharray="55 45" stroke-dashoffset="25" transform="rotate(-90 18 18)"/>
+            <circle cx="18" cy="18" r="14" fill="none" stroke="#0891B2" stroke-width="4" stroke-dasharray="38 62" stroke-dashoffset="-30" transform="rotate(-90 18 18)"/>
+            <circle cx="18" cy="18" r="14" fill="none" stroke="#7C3AED" stroke-width="4" stroke-dasharray="5 95" stroke-dashoffset="-68" transform="rotate(-90 18 18)"/>
+            <text x="18" y="20" text-anchor="middle" font-size="5" fill="#0F172A" font-weight="700">1,094</text>
+          </svg>
+          <div class="donut-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#2563EB"></div><span>Daily (604)</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#0891B2"></div><span>Daily-Incr (420)</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#7C3AED"></div><span>Weekly (7)</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background:#D97706"></div><span>기타 (63)</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 서버별 잡 수 -->
+      <div class="chart-card">
+        <div class="chart-title ko">마스터 서버별 잡 수</div>
+        <div class="chart-title en" style="display:none">Jobs by Master Server</div>
+        <div class="server-bars">
+          <div class="server-row">
+            <div class="server-name">onsitenbua5</div>
+            <div class="server-bar-wrap"><div class="server-bar-bg"><div class="server-bar-fill" style="width:53%"></div></div><span class="server-count">588</span></div>
+          </div>
+          <div class="server-row">
+            <div class="server-name">onsitenbua4</div>
+            <div class="server-bar-wrap"><div class="server-bar-bg"><div class="server-bar-fill" style="width:39%"></div></div><span class="server-count">428</span></div>
+          </div>
+          <div class="server-row">
+            <div class="server-name">onsitenba</div>
+            <div class="server-bar-wrap"><div class="server-bar-bg"><div class="server-bar-fill" style="width:4%"></div></div><span class="server-count">40</span></div>
+          </div>
+          <div class="server-row">
+            <div class="server-name">onsitenbua3</div>
+            <div class="server-bar-wrap"><div class="server-bar-bg"><div class="server-bar-fill" style="width:3%"></div></div><span class="server-count">38</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAIL TABLE -->
+    <div class="table-card">
+      <div class="table-header">
+        <div class="table-title ko">🔴 최근 실패 잡 (36건)</div>
+        <div class="table-title en" style="display:none">🔴 Recent Failed Jobs (36)</div>
+        <button class="filter-btn red">에러 58 (21)</button>
+        <button class="filter-btn">에러 48 (3)</button>
+        <button class="filter-btn">에러 24 (5)</button>
+        <button class="btn-ghost" style="margin-left:auto">전체 보기</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Job ID</th>
+            <th class="ko">클라이언트</th><th class="en" style="display:none">Client</th>
+            <th class="ko">정책</th><th class="en" style="display:none">Policy</th>
+            <th class="ko">스케줄</th><th class="en" style="display:none">Schedule</th>
+            <th class="ko">에러</th><th class="en" style="display:none">Error</th>
+            <th class="ko">시작</th><th class="en" style="display:none">Started</th>
+            <th class="ko">소요</th><th class="en" style="display:none">Duration</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">1474228</td><td>195-DIS-001</td><td>195-DIS-001</td>
+            <td>Daily</td>
+            <td><span class="err-code">58</span> can't connect to client</td>
+            <td>06-22 02:08</td><td>28m</td>
+          </tr>
+          <tr>
+            <td class="mono">1473818</td><td>195-CLC-005</td><td>195-CLC-005</td>
+            <td>Daily-Incr</td>
+            <td><span class="err-code">48</span> hostname could not be found</td>
+            <td>06-21 20:00</td><td>10m</td>
+          </tr>
+          <tr>
+            <td class="mono">1474240</td><td>M1CDO-EAN-0002</td><td>M1CDO-EAN-0002</td>
+            <td>Daily-Incr</td>
+            <td><span class="err-code">58</span> can't connect to client</td>
+            <td>06-22 04:00</td><td>34m</td>
+          </tr>
+          <tr>
+            <td class="mono">1474112</td><td>M1QC-LCMS-0002</td><td>M1QC-LCMS-0002</td>
+            <td>Daily-Incr</td>
+            <td><span class="err-code">24</span> socket write failed</td>
+            <td>06-22 03:00</td><td>12m</td>
+          </tr>
+          <tr>
+            <td class="mono">1474190</td><td>252-BRX-025</td><td>252-BRX-025</td>
+            <td>Daily</td>
+            <td><span class="err-code">9132</span> Certificate Revocation List invalid</td>
+            <td>06-22 05:00</td><td>22m</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script>
+  function setTheme(t) {
+    document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : '');
+  }
+  function setLang(l) {
+    const koEls = document.querySelectorAll('.ko');
+    const enEls = document.querySelectorAll('.en');
+    if (l === 'ko') { koEls.forEach(e => e.style.display=''); enEls.forEach(e => e.style.display='none'); }
+    else { koEls.forEach(e => e.style.display='none'); enEls.forEach(e => e.style.display=''); }
+  }
+</script>
+</body>
+</html>
