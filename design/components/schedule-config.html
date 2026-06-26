@@ -4,11 +4,14 @@
 <head>
 <meta charset="UTF-8">
 <title>NBU Dashboard – Schedule Config Component</title>
+<!-- 한글 지원 폰트: Pretendard. 폐쇄망 배포 시 로컬 폰트 파일로 동봉 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css" rel="stylesheet">
 <style>
   :root{--brand:#2563EB;--success:#16A34A;--danger:#DC2626;--warning:#D97706;--bg-base:#F8FAFC;--bg-surface:#FFFFFF;--bg-subtle:#F1F5F9;--border:#E2E8F0;--text:#0F172A;--text-2:#475569;--text-3:#94A3B8;--radius:10px;--shadow:0 1px 4px rgba(0,0,0,0.08);}
   [data-theme="dark"]{--bg-base:#0F172A;--bg-surface:#1E293B;--bg-subtle:#334155;--border:#334155;--text:#F1F5F9;--text-2:#94A3B8;--text-3:#475569;}
   *{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:-apple-system,'Segoe UI',sans-serif;background:var(--bg-base);color:var(--text);padding:32px;font-size:14px;}
+  body{font-family:'Pretendard','Malgun Gothic',-apple-system,sans-serif;background:var(--bg-base);color:var(--text);padding:32px;font-size:14px;}
   .controls{display:flex;gap:8px;margin-bottom:28px;}
   .btn{padding:5px 14px;border-radius:20px;font-size:12px;font-weight:500;border:1.5px solid var(--border);background:var(--bg-subtle);color:var(--text-2);cursor:pointer;}
   .btn.active{background:var(--brand);color:#fff;border-color:var(--brand);}

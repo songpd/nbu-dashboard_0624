@@ -35,7 +35,7 @@
 
 - 모든 npm/pip 패키지는 인터넷 연결된 환경에서 사전 번들 후 VM에 반입한다.
 - 프론트엔드는 `vite build` 정적 산출물을 FastAPI `StaticFiles`로 서빙한다(단일 서버, 단일 포트).
-- CDN 폰트(Poppins/Lora/IBM Plex Mono)는 로컬 폰트 파일로 동봉한다.
+- 폰트(Pretendard / IBM Plex Mono)는 로컬 폰트 파일로 동봉한다. 한글 인터페이스이므로 한글 글리프를 포함한 Pretendard를 본문·제목에 사용한다.
 
 ---
 
@@ -241,11 +241,17 @@ Overview / Jobs(읽기 전용) / Clients / Alerts(읽기 전용) / Trends. 설�
 
 ### 7.2 타이포그래피
 
-| 역할 | 폰트 | 대체 |
-|------|------|------|
-| 제목 | Poppins (600/700) | Arial |
-| 본문 | Lora | Georgia |
-| 데이터/코드 | IBM Plex Mono | Courier New |
+> SBL 가이드의 Poppins/Lora/IBM Plex Mono는 한글 글리프가 없어 한국어가 시스템 폴백으로 깨진다.
+> 한글 인터페이스에 맞춰 본문·제목을 **Pretendard**(한글+라틴 통합, OFL 라이선스)로 교체했다.
+
+| 역할 | 폰트 | 대체 | 비고 |
+|------|------|------|------|
+| 제목 | Pretendard (600/700) | Malgun Gothic | 한글+라틴 통합 sans |
+| 본문 | Pretendard (400) | Malgun Gothic | 한글 serif 가독성 문제로 sans 통일 |
+| 데이터/코드 | IBM Plex Mono | Courier New | job_id·서버명 등 숫자·영문 전용 |
+
+- 폰트는 2종(Pretendard + IBM Plex Mono)으로 SBL "한 문서 2개 이하" 규칙을 만족한다.
+- 폴백 체인은 `Pretendard → Malgun Gothic → -apple-system → sans-serif`. 폐쇄망 Windows는 Malgun Gothic(맑은 고딕)이 기본 탑재되어 안전한 폴백이다.
 
 ### 7.3 테마·언어
 
